@@ -1,39 +1,32 @@
 ---
-// The top of the home page: the name in ASCII letters, a small braille picture next to it,
-// and a prompt line. All plain text, so it is monochrome and shrinks with the screen.
-// banner-art.txt is a one-third-size copy of a larger braille drawing: each 3x3 block of
-// dots became one dot. Screen readers get the aria-label instead of the drawings.
-import picture from "./banner-art.txt?raw";
-
-const name = String.raw`
- ____                 _     _____
-| __ ) _ __ _   _ ___| |__ |_   _|   _
-|  _ \| '__| | | / __| '_ \  | || | | |
-| |_) | |  | |_| \__ \ | | | | || |_| |
-|____/|_|   \__,_|___/_| |_| |_| \__, |
-                                 |___/
+// ASCII art at the top of the home page: the name, a small server rack, and a prompt line.
+// Plain text in a <pre>, so it is monochrome and shrinks with the screen. Screen readers get
+// the aria-label instead of the drawing.
+const art = String.raw`
+ ____                 _     _____            .-----------------.
+| __ ) _ __ _   _ ___| |__ |_   _|   _       | [o] ::::::::::  |
+|  _ \| '__| | | / __| '_ \  | || | | |      |-----------------|
+| |_) | |  | |_| \__ \ | | | | || |_| |      | [o] ::::::::::  |
+|____/|_|   \__,_|___/_| |_| |_| \__, |      |-----------------|
+                                 |___/       | [o] ::::::::::  |
+                                             '-----------------'
 `;
 ---
-<div class="banner" role="img" aria-label="BrushTy">
-  <div class="row" aria-hidden="true">
-    <pre class="name">{name.replace(/^\n/, "")}</pre>
-    <pre class="picture">{picture.trimEnd()}</pre>
-  </div>
+<div class="banner" role="img" aria-label="BrushTy, with a small server rack">
+  <pre aria-hidden="true">{art.replace(/^\n/, "")}</pre>
   <p class="prompt" aria-hidden="true"><span>~/homelab $</span> cat notes.md<span class="cursor">_</span></p>
 </div>
 
 <style>
   .banner { margin: 0.5rem 0 1.5rem; color: var(--fg); }
-  .row { display: flex; align-items: center; gap: clamp(0.75rem, 4vw, 2.5rem); }
   pre {
     margin: 0;
     padding: 0;
     background: none;
     overflow: hidden;
+    font: 700 clamp(5.4px, 1.55vw, 13px) / 1.05 ui-monospace, SFMono-Regular, Menlo, monospace;
     white-space: pre;
   }
-  .name { font: 700 clamp(6.5px, 1.9vw, 14px) / 1.05 ui-monospace, SFMono-Regular, Menlo, monospace; }
-  .picture { font: clamp(3.6px, 1.05vw, 7px) / 1 ui-monospace, SFMono-Regular, Menlo, monospace; }
   .prompt {
     margin: 0.6rem 0 0;
     font: clamp(12px, 3.2vw, 15px) ui-monospace, SFMono-Regular, Menlo, monospace;
