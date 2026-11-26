@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <!-- a server rack -->
+  <g transform="translate(470 150)">
+    <rect width="260" height="330" rx="20" fill="#0f172a" opacity="0.9"/>
+    <g fill="#1e293b">
+      <rect x="25" y="30" width="210" height="70" rx="10"/>
+      <rect x="25" y="130" width="210" height="70" rx="10"/>
+      <rect x="25" y="230" width="210" height="70" rx="10"/>
+    </g>
+    <g fill="#22c55e"><circle cx="55" cy="65" r="9"/><circle cx="55" cy="165" r="9"/><circle cx="55" cy="265" r="9"/></g>
+    <g fill="#94a3b8"><rect x="85" y="58" width="120" height="14" rx="7"/><rect x="85" y="158" width="120" height="14" rx="7"/><rect x="85" y="258" width="120" height="14" rx="7"/></g>
+  </g>
+  <!-- speech bubble -->
+  <g transform="translate(760 110)">
+    <path d="M0 20 Q0 0 20 0 H220 Q240 0 240 20 V110 Q240 130 220 130 H70 L30 170 L40 130 H20 Q0 130 0 110 Z" fill="#ffffff"/>
+    <text x="120" y="82" text-anchor="middle" font-family="system-ui, sans-serif" font-size="52" font-weight="700" fill="#4f46e5">Hello!</text>
+  </g>
+</svg>

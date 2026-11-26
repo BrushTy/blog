@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <!-- the pipe -->
+  <path d="M150 315 H1050" stroke="#ffffff" stroke-width="14" stroke-linecap="round" opacity="0.5"/>
+  <g font-family="system-ui, sans-serif" font-weight="700" text-anchor="middle">
+    <!-- git push -->
+    <g transform="translate(200 315)">
+      <circle r="85" fill="#ffffff"/>
+      <circle cx="-22" cy="-28" r="13" fill="#0d9488"/><circle cx="-22" cy="30" r="13" fill="#0d9488"/><circle cx="28" cy="-2" r="13" fill="#0d9488"/>
+      <path d="M-22 -28 V30 M-22 -2 H28" stroke="#0d9488" stroke-width="8" fill="none"/>
+      <text y="135" font-size="34" fill="#ffffff">push</text>
+    </g>
+    <!-- build -->
+    <g transform="translate(450 315)">
+      <circle r="85" fill="#ffffff"/>
+      <path d="M-35 25 L0 -35 L35 25 Z" fill="#0d9488"/>
+      <rect x="-40" y="28" width="80" height="14" rx="5" fill="#0d9488"/>
+      <text y="135" font-size="34" fill="#ffffff">build</text>
+    </g>
+    <!-- registry box -->
+    <g transform="translate(700 315)">
+      <circle r="85" fill="#ffffff"/>
+      <path d="M0 -42 L42 -20 V24 L0 46 L-42 24 V-20 Z" fill="#0d9488"/>
+      <path d="M-42 -20 L0 2 L42 -20 M0 2 V46" stroke="#ffffff" stroke-width="5" fill="none"/>
+      <text y="135" font-size="34" fill="#ffffff">store</text>
+    </g>
+    <!-- live -->
+    <g transform="translate(950 315)">
+      <circle r="85" fill="#ffffff"/>
+      <path d="M-34 2 L-8 28 L38 -24" stroke="#0d9488" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <text y="135" font-size="34" fill="#ffffff">live</text>
+    </g>
+  </g>
+</svg>

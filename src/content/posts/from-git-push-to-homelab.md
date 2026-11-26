@@ -2,6 +2,8 @@
 title: "From git push to live on the homelab: CI, Kontainer and ArgoCD"
 date: 2026-11-23
 tags: [homelab, ci, gitops, argocd, kontainer]
+description: "How a git push becomes a live page in about 3 minutes, with GitHub Actions, Kontainer and ArgoCD."
+cover: "/covers/pipeline.svg"
 draft: true
 ---
 

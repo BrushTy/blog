@@ -2,6 +2,8 @@
 title: "Hello, my first blog post"
 date: 2026-11-23
 tags: [intro]
+description: "A short hello, and how this blog is built and deployed."
+cover: "/covers/hello.svg"
 ---
 
 Hi, and welcome. This blog is where I write down what I learn about homelabs: Kubernetes,

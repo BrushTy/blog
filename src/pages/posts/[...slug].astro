@@ -13,6 +13,7 @@ const { Content } = await render(post);
 <Base title={post.data.title}>
   <article>
     {post.data.draft && <p class="draft">DRAFT: only visible locally (npm run dev). Not published while draft: true.</p>}
+    {post.data.cover && <img class="cover" src={post.data.cover} alt="" width="1200" height="630" />}
     <h1>{post.data.title}</h1>
     <p class="muted">{post.data.date.toISOString().slice(0, 10)}</p>
     <Content />
@@ -20,5 +21,7 @@ const { Content } = await render(post);
 </Base>
 
 <style>
+  article { max-width: 42rem; margin: 0 auto; }
+  .cover { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; border-radius: 10px; margin-top: 1rem; }
   .draft { color: #c2410c; border: 1px solid currentColor; padding: 0.5em 0.75em; border-radius: 6px; }
 </style>

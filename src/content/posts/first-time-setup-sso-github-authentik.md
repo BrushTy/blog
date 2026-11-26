@@ -2,6 +2,8 @@
 title: "My first time setting up SSO with GitHub and authentik"
 date: 2026-11-23
 tags: [homelab, sso, oauth, oidc, authentik]
+description: "SSO, OAuth and OIDC explained simply, and how one GitHub login now opens every app in the homelab."
+cover: "/covers/sso.svg"
 draft: true
 ---
 
