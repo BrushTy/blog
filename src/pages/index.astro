@@ -2,19 +2,25 @@
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 
-const posts = (await getCollection("posts", ({ data }) => !data.draft)).sort(
+// Drafts are shown only by `npm run dev`, on the laptop, marked DRAFT. The image never has them.
+const posts = (await getCollection("posts", ({ data }) => import.meta.env.DEV || !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
 ---
 <Base title="BrushTy">
-  <h1>Catatan belajar homelab</h1>
-  <p class="muted">Apa yang aku belajar, dari kaca mata orang yang baru mula.</p>
+  <h1>Homelab learning notes</h1>
+  <p class="muted">What I learn while building a homelab, written by a beginner, for beginners.</p>
   <ul>
     {posts.map((post) => (
       <li>
         <a href={`/posts/${post.id}/`}>{post.data.title}</a>
         <span class="muted"> · {post.data.date.toISOString().slice(0, 10)}</span>
+        {post.data.draft && <strong class="draft"> DRAFT</strong>}
       </li>
     ))}
   </ul>
 </Base>
+
+<style>
+  .draft { color: #c2410c; font-size: 0.8em; }
+</style>

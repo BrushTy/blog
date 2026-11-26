@@ -1,13 +1,14 @@
 ---
-title: "Hello, blog pertama aku"
+title: "Hello, my first blog post"
 date: 2026-11-23
 tags: [intro]
 ---
 
-Ini blog aku untuk catat apa yang aku belajar pasal homelab: Kubernetes, SSO, registry,
-GitOps, dan macam-macam lagi.
+Hi, and welcome. This blog is where I write down what I learn about homelabs: Kubernetes,
+SSO, container registries, GitOps and more.
 
-Aku tulis dari kaca mata orang yang baru mula. Kalau aku boleh faham, kau pun boleh.
+I am writing as a beginner. I hope these notes help anyone who is starting out in the same
+place.
 
-Blog ni sendiri jalan atas homelab: setiap kali aku push, GitHub Actions bina image, hantar
-ke Kontainer, dan ArgoCD deploy versi baru sendiri.
+This blog itself runs on the homelab: every time I push, GitHub Actions builds an image,
+pushes it to Kontainer, and ArgoCD deploys the new version automatically.

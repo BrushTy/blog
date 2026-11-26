@@ -1,131 +1,134 @@
 ---
-title: "First time aku setup SSO dengan GitHub + authentik"
+title: "My first time setting up SSO with GitHub and authentik"
 date: 2026-11-23
 tags: [homelab, sso, oauth, oidc, authentik]
 draft: true
 ---
 
 <!--
-DRAF. Tulis semula dengan ayat sendiri. Bahagian [DALAM KURUNGAN] untuk awak isi.
-Jangan masukkan: client secret, password, token, IP dalaman, atau screenshot yang ada benda tu.
+DRAFT. Rewrite it in your own words, and fill in the [BRACKETS].
+Do not include: client secrets, passwords, tokens, internal IPs, or screenshots that show any of them.
 -->
 
-## Kenapa aku tulis ni
+## Why I am writing this
 
-[Satu dua ayat: siapa awak, dan macam mana awak mula dengan homelab ni. Contoh:
-"Aku baru belajar pasal homelab. Kawan aku, Ariff, bagi aku tugasan pertama..."]
+[One or two sentences: who you are, and how you started with this homelab. For example:
+"I am new to homelabs. My friend Ariff gave me my first task..."]
 
-Tugasan aku senang je bunyinya: **guna satu login untuk semua app dalam homelab.** Rupanya
-banyak benda aku kena faham dulu. Post ni catatan apa yang aku belajar, dari kaca mata orang
-yang langsung tak tahu apa itu OAuth seminggu lepas.
+My task sounded simple: **use one login for every app in the homelab.** It turned out
+there was a lot I had to understand first. This post is a record of what I learned, from
+someone who had no idea what OAuth was a week ago.
 
-## Masalah asal: terlalu banyak password
+## The original problem: too many passwords
 
-Homelab ni ada beberapa app web:
+The homelab has a few web apps:
 
-- **ArgoCD**: deploy app dalam Kubernetes
-- **Kontainer**: container registry yang ada UI
-- **OpenBao**: tempat simpan secret
+- **ArgoCD**: deploys apps to Kubernetes
+- **Kontainer**: a container registry with a web UI
+- **OpenBao**: where secrets are stored
 
-Setiap satu ada login sendiri. ArgoCD pula guna satu akaun `admin` yang semua orang kongsi.
-Kalau password tu bocor, semua orang terjejas, dan dalam log kita tak tahu siapa yang buat apa.
+Each one had its own login. ArgoCD used a single `admin` account that everyone shared. If
+that password leaked, everyone was affected, and the logs could not show who did what.
 
-## Tiga perkataan yang aku keliru
+## Three words that confused me
 
-### SSO: idea dia
+### SSO: the idea
 
-**Single Sign-On** = login sekali, masuk banyak app.
+**Single Sign-On** means you log in once and get into many apps.
 
-Macam bangunan pejabat: tunjuk kad di pintu utama sekali, lepas tu boleh masuk bilik-bilik lain.
-SSO ialah *matlamat*, bukan teknologi.
+Like an office building: you show your pass at the main entrance once, and then you can
+walk into the other rooms. SSO is the *goal*, not a technology.
 
-### OAuth 2.0: kebenaran
+### OAuth 2.0: permission
 
-OAuth ialah cara bagi satu app **kebenaran terhad** tanpa bagi password kita.
+OAuth is a way to give an app **limited permission** without handing over your password.
 
-Macam kad kunci hotel: ia buka bilik kita je, untuk tempoh tertentu. Kita tak dapat kunci induk.
+Like a hotel key card: it only opens your room, for a set time. You never get the master key.
 
-Yang aku tak sangka: **OAuth tak beritahu siapa kita.** Dia cuma bagi kebenaran.
+What surprised me: **OAuth does not say who you are.** It only gives permission.
 
-### OIDC: identiti
+### OIDC: identity
 
-**OpenID Connect** = OAuth + "kad pengenalan". Selain kebenaran, dia bagi satu **ID token** yang
-tulis nama kita, email, dan group mana kita masuk.
+**OpenID Connect** is OAuth plus an "ID card". Besides permission, it gives you an
+**ID token** that contains your name, your email and the groups you belong to.
 
-Kalau OAuth tu kad kunci hotel, OIDC ialah kad kunci **dan** IC sekali.
+If OAuth is the hotel key card, OIDC is the key card **and** your ID card together.
 
-## Kenapa ada authentik di tengah?
+## Why is authentik in the middle?
 
-Ini soalan pertama aku: kenapa tak sambung ArgoCD terus ke GitHub?
+This was my first question: why not connect ArgoCD straight to GitHub?
 
-Jawapannya: **GitHub hanya cakap OAuth, bukan OIDC.** Tapi ArgoCD, Kontainer dan OpenBao
-semua nak OIDC. Jadi kita letak **authentik** di tengah sebagai penterjemah:
+The answer: **GitHub only speaks OAuth, not OIDC.** But ArgoCD, Kontainer and OpenBao all
+want OIDC. So we put **authentik** in the middle as a translator:
 
 ```
 GitHub (OAuth)  ->  authentik  ->  ArgoCD / Kontainer / OpenBao (OIDC)
 ```
 
-authentik ni dipanggil **Identity Provider (IdP)**. Dia macam pengawal di pintu masuk: dia
-sahkan siapa kita, kemudian bagi "kad" yang semua app faham.
+authentik is called an **Identity Provider (IdP)**. It is like the guard at the entrance:
+it checks who you are, then gives you a "pass" that every app understands.
 
-Bonus: authentik boleh tanya GitHub, "orang ni ahli team admin tak?" Kalau bukan, dia tolak.
-Jadi nak bagi atau tarik akses seseorang, cuma ubah team dalam GitHub.
+A bonus: authentik can ask GitHub, "is this person in the admin team?" If not, they are
+turned away. So to give or remove someone's access, you just change the team in GitHub.
 
-## Flow login, langkah demi langkah
+## The login flow, step by step
 
 ```
-1. Aku klik "Login" di ArgoCD
-2. ArgoCD hantar aku ke authentik
-3. authentik hantar aku ke GitHub
-4. Aku login GitHub
-5. GitHub hantar aku balik ke authentik (ke "callback URL")
-6. authentik semak: aku ahli team admin? Ya.
-7. authentik hantar aku balik ke ArgoCD dengan ID token
-8. ArgoCD baca token: "group argocd-admins", jadi aku dapat admin
+1. I click "Login" in ArgoCD
+2. ArgoCD sends me to authentik
+3. authentik sends me to GitHub
+4. I log in to GitHub
+5. GitHub sends me back to authentik (to the "callback URL")
+6. authentik checks: am I in the admin team? Yes.
+7. authentik sends me back to ArgoCD with an ID token
+8. ArgoCD reads the token: "group argocd-admins", so I get admin
 ```
 
-## Apa yang aku buat sendiri
+## What I did myself
 
-[Ceritakan dengan ayat sendiri. Contoh poin:]
+[Tell it in your own words. Example points:]
 
-1. **Buat OAuth app dalam GitHub.** [Apa yang awak isi: nama app, homepage URL, callback URL.]
-2. **Simpan client ID dan client secret.** Client ID tu macam nama app (tak rahsia). Client
-   secret tu macam password app, jadi ia tak boleh masuk git atau ditampal dalam chat.
-   [Cerita sikit pasal tersalah paste client ID dalam fail secret, kalau nak.]
-3. **Uji login.** [Apa perasaan bila nampak nama sendiri muncul di ArgoCD.]
+1. **Created an OAuth app in GitHub.** [What you filled in: app name, homepage URL, callback URL.]
+2. **Saved the client ID and client secret.** The client ID is like the app's name (not
+   secret). The client secret is like the app's password, so it must never go into git or
+   be pasted into a chat.
+   [A short story about pasting the client ID into the secret file by mistake, if you like.]
+3. **Tested the login.** [How it felt to see your own name show up in ArgoCD.]
 
-## Bila semuanya rosak: callback URL
+## When everything broke: the callback URL
 
-Bahagian paling banyak aku belajar.
+This is the part that taught me the most.
 
-Beberapa hari lepas setup, homelab pindah ke domain baru. Tiba-tiba login GitHub keluar ralat:
+A few days after the setup, the homelab moved to a new domain. Suddenly the GitHub login
+showed this error:
 
 > The `redirect_uri` is not associated with this application.
 
-Rupanya **callback URL** tu ialah "alamat pulang" lepas login. GitHub hanya hantar balik ke alamat
-yang dah didaftarkan. Domain berubah, alamat pulang lama dah tak wujud, jadi GitHub tolak.
+It turns out the **callback URL** is the "return address" after you log in. GitHub only
+sends you back to an address that has been registered. When the domain changed, the old
+return address no longer existed, so GitHub refused.
 
-Penyelesaiannya: tukar callback URL dalam setting OAuth app GitHub ke domain baru.
+The fix: update the callback URL in the GitHub OAuth app's settings to the new domain.
 
-> Macam pindah rumah tapi tak update alamat: surat sampai ke rumah lama.
+> Like moving house without updating your address: the mail still goes to the old house.
 
-## Istilah yang aku dah faham sekarang
+## Terms I now understand
 
-| Istilah | Maksud ringkas |
+| Term | In short |
 |---|---|
-| Client ID | nama app (awam) |
-| Client secret | password app (rahsia) |
-| Callback / redirect URI | alamat pulang lepas login |
-| Scope | kebenaran yang diminta, contoh `read:org` |
-| Access token | kad kunci (OAuth) |
-| ID token | kad pengenalan (OIDC) |
-| Issuer | siapa yang keluarkan token |
-| IdP | pengawal yang sahkan identiti (authentik) |
+| Client ID | the app's name (public) |
+| Client secret | the app's password (secret) |
+| Callback / redirect URI | the return address after login |
+| Scope | the permission being asked for, e.g. `read:org` |
+| Access token | the key card (OAuth) |
+| ID token | the ID card (OIDC) |
+| Issuer | who issues the token |
+| IdP | the guard who checks identity (authentik) |
 
-## Apa yang aku belajar
+## What I learned
 
-- [Satu benda teknikal yang paling "aha" untuk awak]
-- [Satu benda tentang cara belajar: contoh, tak apa tanya "eli5" banyak kali]
-- [Apa yang awak nak explore lepas ni]
+- [One technical thing that gave you the biggest "aha!"]
+- [One thing about how you learn: for example, it is fine to ask "eli5" many times]
+- [What you want to explore next]
 
-[Penutup: terima kasih kepada Ariff, dan ajak pembaca yang baru mula untuk cuba juga.]
+[Closing: thank Ariff, and encourage beginners reading this to try it too.]
