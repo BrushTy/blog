@@ -14,3 +14,5 @@ place.
 
 This blog itself runs on the homelab: every time I push, GitHub Actions builds an image and
 pushes it to GitHub's container registry, and ArgoCD runs it on the homelab's cluster.
+
+Update 14 Dec: this blog now lives at brushty.nzh.re.
