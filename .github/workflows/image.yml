@@ -1,10 +1,10 @@
-# On every push to main: build the image and push it to Kontainer, the homelab's registry.
-# In the homelab, Argo CD Image Updater sees the new tag and ArgoCD deploys it.
+# On every push to main: build the image and push it to GitHub Container Registry (GHCR),
+# as ghcr.io/brushty/blog. The homelab runs it from argocd/apps/brushty-blog in
+# oscarnz/homelab-faz, pinned by digest: to deploy a new build, copy the digest from this
+# run's summary into that folder's 00-workloads.yaml and push.
 #
-# Two Actions secrets (Settings > Secrets and variables > Actions):
-#   KONTAINER_USERNAME   your Kontainer username
-#   KONTAINER_TOKEN      an API token made in Kontainer, with push access
-# Without them the workflow still builds, as a check, and pushes nothing.
+# No secrets to set: the workflow logs in with its own GITHUB_TOKEN. The package must be
+# public (package settings on GitHub), because the cluster pulls it without a login.
 name: image
 on:
   push:
@@ -18,15 +18,14 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      packages: write
     env:
-      REGISTRY: kontainer.nazhan.fans
-      IMAGE: kontainer.nazhan.fans/brushty/blog
-      CAN_PUSH: ${{ secrets.KONTAINER_TOKEN != '' }}
+      REGISTRY: ghcr.io
+      IMAGE: ghcr.io/brushty/blog
     steps:
       - uses: actions/checkout@v4
 
       # The tag is the commit time in UTC and the short SHA, e.g. 20261123-101500-1a2b3c4.
-      # Image Updater takes the tag that sorts last, so the newest commit is deployed.
       - name: Work out the tag
         id: tag
         run: |
@@ -35,18 +34,32 @@ jobs:
 
       - uses: docker/setup-buildx-action@v3
 
-      - name: Log in to Kontainer
-        if: env.CAN_PUSH == 'true'
+      - name: Log in to GHCR
         uses: docker/login-action@v3
         with:
           registry: ${{ env.REGISTRY }}
-          username: ${{ secrets.KONTAINER_USERNAME }}
-          password: ${{ secrets.KONTAINER_TOKEN }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build, and push when logged in
+      - name: Build and push
+        id: build
         uses: docker/build-push-action@v6
         with:
           context: .
           platforms: linux/amd64
-          push: ${{ env.CAN_PUSH == 'true' }}
-          tags: ${{ env.IMAGE }}:${{ steps.tag.outputs.tag }}
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:${{ steps.tag.outputs.tag }}
+            ${{ env.IMAGE }}:latest
+
+      - name: Show the image to deploy
+        run: |
+          {
+            echo "### Image"
+            echo
+            echo "Put this line in argocd/apps/brushty-blog/00-workloads.yaml in homelab-faz:"
+            echo
+            echo '```'
+            echo "image: ${IMAGE}@${{ steps.build.outputs.digest }}"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

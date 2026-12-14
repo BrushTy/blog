@@ -12,5 +12,5 @@ SSO, container registries, GitOps and more.
 I am writing as a beginner. I hope these notes help anyone who is starting out in the same
 place.
 
-This blog itself runs on the homelab: every time I push, GitHub Actions builds an image,
-pushes it to Kontainer, and ArgoCD deploys the new version automatically.
+This blog itself runs on the homelab: every time I push, GitHub Actions builds an image and
+pushes it to GitHub's container registry, and ArgoCD runs it on the homelab's cluster.
