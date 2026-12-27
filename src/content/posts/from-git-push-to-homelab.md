@@ -133,7 +133,8 @@ permission. The pages inside are on a public blog anyway.
 These are the pieces I added to `homelab-faz`:
 
 - **Deployment and Service**: the nginx pod, with a `/healthz` health check.
-- **Ingress**: tells external-dns to create the DNS record for `brushty.nzh.re`.
+- **Ingress**: tells external-dns to create the DNS record for `brushty.nzh.re`
+  (now also `bty.nzh.re`).
 - **A Cloudflare Tunnel rule**: sends visitors for that name to the blog.
 - **ArgoCD Application**: tells ArgoCD to look after that folder.
 
