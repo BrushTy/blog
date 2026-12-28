@@ -1,0 +1,91 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="About me">
+  <article>
+    <h1>About me</h1>
+    <p>
+      Hi, I'm Nabil Aiman. Online I also go by BrushTy. I'm learning how servers, Kubernetes and
+      the web work by doing real tasks on a homelab, and this blog is where I write them down.
+    </p>
+    <p>
+      The homelab belongs to my friend Ariff. He gives me tasks, I work out how to do them, and
+      I break a few things on the way.
+    </p>
+
+    <h2>What I've done so far</h2>
+
+    <h3>One login for ArgoCD</h3>
+    <p>
+      I set up single sign-on with authentik, so we log in to ArgoCD with our own GitHub accounts
+      instead of one shared admin password.
+      <a href="/posts/first-time-setup-sso-github-authentik/">How I did it</a>.
+    </p>
+
+    <h3>This blog, from git push to live</h3>
+    <p>
+      I built it with Astro and nginx. GitHub Actions builds the image, GHCR stores it, and ArgoCD
+      runs it on the homelab. When the first image registry was removed, I moved the blog to a new
+      one. <a href="/posts/from-git-push-to-homelab/">The full story</a>.
+    </p>
+
+    <h3>iKitcheny</h3>
+    <p>
+      A shared kitchen tracker for housemates: what's in the fridge, what's about to expire, and
+      who bought it. My team and I made it for the ILMUcode Jom Bina Hackathon in December 2026.
+      <a href="https://ikitcheny.vercel.app">Try it</a>.
+    </p>
+    <img src="/about/ikitcheny.jpg" width="1200" height="676" loading="lazy" alt="iKitcheny banner: a cartoon cat in a chef's hat beside a phone showing the app" />
+
+    <h3>Homelab apps on the internet</h3>
+    <p>
+      I worked on putting homelab apps online through a Cloudflare Tunnel, which needs no open port
+      at home. I also gave this blog its shorter address, and the old one still leads here.
+    </p>
+
+    <h3>FPV drones</h3>
+    <p>
+      Away from the servers, I'm a beginner at FPV drones. I've set up my radio with the same
+      switch layout for every drone, so the arm switch is always in the same place. This one is my GEPRC Vapor D5.
+    </p>
+    <img src="/about/vapor-d5.jpg" width="810" height="608" loading="lazy" alt="A black and orange FPV drone with a DJI Action 4 camera on top, on the roof of a red car" />
+    <div class="photos">
+      <figure>
+        <img src="/about/open-frame.jpg" width="370" height="278" loading="lazy" alt="The drone with its cover off and its electronics lit up" />
+        <figcaption>With the cover off</figcaption>
+      </figure>
+      <figure>
+        <img src="/about/build-desk.jpg" width="560" height="420" loading="lazy" alt="A small drone frame, camera, wires and screws spread out on a desk" />
+        <figcaption>In pieces on my desk</figcaption>
+      </figure>
+      <figure>
+        <img src="/about/night-setup.jpg" width="650" height="488" loading="lazy" alt="A laptop on a car bonnet at night, with a drone beside it" />
+        <figcaption>Night setup on the car</figcaption>
+      </figure>
+    </div>
+
+    <h2>Tools I've used</h2>
+    <p>
+      Kubernetes (k3s), ArgoCD, Docker, GitHub Actions, authentik, Cloudflare Tunnel, Proxmox,
+      nginx and Astro.
+    </p>
+
+    <h2>Say hi</h2>
+    <p>
+      I'm on <a href="https://www.linkedin.com/in/nabilaimanshf/">LinkedIn</a> and
+      <a href="https://www.instagram.com/nabil.aaaiman/">Instagram</a>.
+    </p>
+  </article>
+</Base>
+
+<style>
+  article { max-width: 42rem; margin: 0 auto; }
+  h2 { margin-top: 2.5rem; }
+  h3 { margin: 1.5rem 0 0; font-size: 1.05rem; }
+  h3 + p { margin-top: 0.25rem; }
+  img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 10px; }
+  .photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+  figure { margin: 0; }
+  figure img { aspect-ratio: 4 / 3; object-fit: cover; }
+  figcaption { margin-top: 0.25rem; font-size: 0.85em; color: var(--muted); }
+</style>

@@ -7,6 +7,12 @@ import Banner from "../components/Banner.astro";
 const posts = (await getCollection("posts", ({ data }) => import.meta.env.DEV || !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
+
+// Friends whose blogs run on the same homelab. To add one, add a line here.
+const friends = [
+  { name: "Ariff", url: "https://blog.nzh.re/", about: "GPU infrastructure, cloud native and MLOps. He owns the homelab this blog runs on." },
+  { name: "Faiz", url: "https://iz.nzh.re/", about: "Learning to run things on a homelab, on a page that looks like the 90s web." },
+];
 ---
 <Base title="BrushTy">
   <Banner />
@@ -34,6 +40,21 @@ const posts = (await getCollection("posts", ({ data }) => import.meta.env.DEV ||
       </li>
     ))}
   </ul>
+
+  <section id="friends">
+    <h2>Explore my friends' blogs</h2>
+    <ul>
+      {friends.map((friend) => (
+        <li>
+          <a href={friend.url}>
+            <strong>{friend.name}'s blog</strong>
+            <span class="muted">{friend.about}</span>
+            <span class="host">{new URL(friend.url).host} &rarr;</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
 </Base>
 
 <style>
@@ -81,7 +102,7 @@ const posts = (await getCollection("posts", ({ data }) => import.meta.env.DEV ||
   }
   .body { padding: 0.9rem 1rem 1.1rem; }
   .meta { margin: 0; font-size: 0.85em; display: flex; gap: 0.6em; align-items: center; }
-  h2 { margin: 0.3rem 0 0.4rem; font-size: 1.1rem; line-height: 1.35; }
+  .body h2 { margin: 0.3rem 0 0.4rem; font-size: 1.1rem; line-height: 1.35; }
   .desc { margin: 0; font-size: 0.92em; line-height: 1.5; }
   .tags { margin: 0.7rem 0 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
   .tags span {
@@ -92,4 +113,31 @@ const posts = (await getCollection("posts", ({ data }) => import.meta.env.DEV ||
     color: var(--muted);
   }
   .draft { color: #c2410c; font-size: 0.85em; }
+  #friends { margin-top: 3.5rem; scroll-margin-top: 1rem; }
+  #friends h2 { margin: 0 0 1rem; font-size: 1.4rem; }
+  #friends ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.25rem;
+  }
+  #friends a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    color: inherit;
+    text-decoration: none;
+    line-height: 1.5;
+  }
+  #friends a:hover { border-color: var(--link); }
+  #friends .muted { font-size: 0.92em; }
+  #friends .host { margin-top: auto; padding-top: 0.3rem; color: var(--link); font-size: 0.9em; }
 </style>
