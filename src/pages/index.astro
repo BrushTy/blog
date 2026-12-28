@@ -46,7 +46,7 @@ const friends = [
     <ul>
       {friends.map((friend) => (
         <li>
-          <a href={friend.url}>
+          <a href={friend.url} target="_blank" rel="noopener">
             <strong>{friend.name}'s blog</strong>
             <span class="muted">{friend.about}</span>
             <span class="host">{new URL(friend.url).host} &rarr;</span>
