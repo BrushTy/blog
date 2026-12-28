@@ -23,7 +23,5 @@ const art = raw.trimEnd();
     pointer-events: none;
     user-select: none;
   }
-  @media (prefers-color-scheme: light) {
-    .bg-art { opacity: 0.16; }
-  }
+  :global(:root[data-theme="light"]) .bg-art { opacity: 0.16; }
 </style>
