@@ -4,6 +4,7 @@ interface Props {
 }
 const { title } = Astro.props;
 import BgArt from "../components/BgArt.astro";
+import T from "../components/T.astro";
 ---
 <!doctype html>
 <html lang="en">
@@ -24,6 +25,11 @@ import BgArt from "../components/BgArt.astro";
         try { saved = localStorage.getItem("theme"); } catch {}
         const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : system;
+        // The language: English, or loghat Negeri Sembilan if the visitor picked it before.
+        let lang = null;
+        try { lang = localStorage.getItem("lang"); } catch {}
+        document.documentElement.dataset.lang = lang === "n9" ? "n9" : "en";
+        document.documentElement.lang = lang === "n9" ? "ms" : "en";
       })();
     </script>
     <style is:global>
@@ -75,6 +81,21 @@ import BgArt from "../components/BgArt.astro";
          mode a click leads to: a sun in dark mode, a moon in light mode. */
       :root[data-theme] .theme-switch { display: grid; }
       :root[data-theme="light"] .sun, :root[data-theme="dark"] .moon { display: none; }
+      /* Every text is on the page in both languages; data-lang hides one. Without JavaScript
+         there is no data-lang, and the page is in English. */
+      :root:not([data-lang="n9"]) .n9, :root[data-lang="n9"] .en { display: none !important; }
+      .lang-switch {
+        display: none; place-items: center; min-width: 2.75rem; height: 2.75rem; padding: 0;
+        cursor: pointer; color: var(--muted); background: none; border: 0; font: 700 0.85em system-ui, sans-serif;
+      }
+      .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .lang-switch:hover { color: var(--fg); }
+      :root[data-lang] .lang-switch { display: grid; }
+      @media (max-width: 30rem) {
+        nav { gap: 0; }
+        header nav a { padding: 0.5rem 0.35rem; }
+        .lang-switch { min-width: 2.25rem; }
+      }
       footer { display: flex; justify-content: space-between; align-items: center; margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--border); }
       footer p { margin: 0; font-size: 0.9em; }
       footer a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: inherit; }
@@ -97,8 +118,9 @@ import BgArt from "../components/BgArt.astro";
       <header>
         <a href="/">Nabil Aiman</a>
         <nav>
-          <a href="/#friends">Friends</a>
-          <a href="/about/" aria-current={Astro.url.pathname.startsWith("/about") ? "page" : undefined}>About me</a>
+          <a href="/#friends"><T en="Friends" n9="Kawan" /></a>
+          <a href="/about/" aria-current={Astro.url.pathname.startsWith("/about") ? "page" : undefined}><T en="About me" n9="Pasal den" /></a>
+          <button class="lang-switch" type="button"><span class="en">N9<span class="sr" lang="ms">: baco dalam loghat Nogori Sombilan</span></span><span class="n9" lang="en">EN<span class="sr">: read in English</span></span></button>
           <button class="theme-switch" type="button" aria-label="Switch between dark and light mode">
             <svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4" />
@@ -142,6 +164,12 @@ import BgArt from "../components/BgArt.astro";
         const next = root.dataset.theme === "dark" ? "light" : "dark";
         root.dataset.theme = next;
         try { localStorage.setItem("theme", next); } catch {}
+      });
+      document.querySelector(".lang-switch")?.addEventListener("click", () => {
+        const next = root.dataset.lang === "n9" ? "en" : "n9";
+        root.dataset.lang = next;
+        root.lang = next === "n9" ? "ms" : "en";
+        try { localStorage.setItem("lang", next); } catch {}
       });
     </script>
   </body>

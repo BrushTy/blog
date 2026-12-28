@@ -1,0 +1,10 @@
+---
+// One piece of text in both languages. The switch in the header picks which one shows
+// (the .en and .n9 rules in src/layouts/Base.astro).
+interface Props {
+  en: string;
+  n9: string;
+}
+const { en, n9 } = Astro.props;
+---
+<span class="en">{en}</span><span class="n9" lang="ms">{n9}</span>

@@ -16,4 +16,14 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+// The same posts in loghat Negeri Sembilan. A file here has the same name as its English post,
+// which keeps the date, tags, cover and draft setting. A post without one stays in English.
+const postsN9 = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/posts-n9" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().optional(),
+  }),
+});
+
+export const collections = { posts, postsN9 };

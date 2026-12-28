@@ -2,22 +2,28 @@
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Banner from "../components/Banner.astro";
+import T from "../components/T.astro";
 
 // Drafts are shown only by `npm run dev`, on the laptop, marked DRAFT. The image never has them.
 const posts = (await getCollection("posts", ({ data }) => import.meta.env.DEV || !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
 
+// The posts that also exist in loghat Negeri Sembilan, by file name.
+const n9 = new Map((await getCollection("postsN9")).map((post) => [post.id, post.data]));
+
 // Friends whose blogs run on the same homelab. To add one, add a line here.
 const friends = [
-  { name: "Ariff", url: "https://blog.nzh.re/", about: "GPU infrastructure, cloud native and MLOps. He owns the homelab this blog runs on." },
-  { name: "Faiz", url: "https://iz.nzh.re/", about: "Learning to run things on a homelab, on a page that looks like the 90s web." },
+  { name: "Ariff", url: "https://blog.nzh.re/", about: "GPU infrastructure, cloud native and MLOps. He owns the homelab this blog runs on.",
+    n9: "Infrastruktur GPU, cloud native dongan MLOps. Dio lah tuan homelab yang blog ni duduk." },
+  { name: "Faiz", url: "https://iz.nzh.re/", about: "Learning to run things on a homelab, on a page that looks like the 90s web.",
+    n9: "Tongah bolaja jalankan macam-macam kek homelab, laman dio macam web tahun 90-an." },
 ];
 ---
 <Base title="BrushTy">
   <Banner />
-  <h1>Homelab learning notes</h1>
-  <p class="muted">What I learn while building a homelab, written by a beginner, for beginners.</p>
+  <h1><T en="Homelab learning notes" n9="Catatan den bolaja homelab" /></h1>
+  <p class="muted"><T en="What I learn while building a homelab, written by a beginner, for beginners." n9="Apo yang den bolaja maso buek homelab. Oghang baghu yang tulih, untuk oghang baghu jugo." /></p>
   <ul class="cards">
     {posts.map((post) => (
       <li class="card">
@@ -30,8 +36,8 @@ const friends = [
               {post.data.date.toISOString().slice(0, 10)}
               {post.data.draft && <strong class="draft">DRAFT</strong>}
             </p>
-            <h2>{post.data.title}</h2>
-            {post.data.description && <p class="desc muted">{post.data.description}</p>}
+            <h2><T en={post.data.title} n9={n9.get(post.id)?.title ?? post.data.title} /></h2>
+            {post.data.description && <p class="desc muted"><T en={post.data.description} n9={n9.get(post.id)?.description ?? post.data.description} /></p>}
             {post.data.tags.length > 0 && (
               <p class="tags">{post.data.tags.map((t) => <span>{t}</span>)}</p>
             )}
@@ -42,13 +48,13 @@ const friends = [
   </ul>
 
   <section id="friends">
-    <h2>Explore my friends' blogs</h2>
+    <h2><T en="Explore my friends' blogs" n9="Jongok blog kawan-kawan den" /></h2>
     <ul>
       {friends.map((friend) => (
         <li>
           <a href={friend.url} target="_blank" rel="noopener">
-            <strong>{friend.name}'s blog</strong>
-            <span class="muted">{friend.about}</span>
+            <strong><T en={`${friend.name}'s blog`} n9={`Blog ${friend.name}`} /></strong>
+            <span class="muted"><T en={friend.about} n9={friend.n9} /></span>
             <span class="host">{new URL(friend.url).host} &rarr;</span>
           </a>
         </li>
