@@ -1,0 +1,8 @@
+<!-- BrushTy: a B made of two stacked servers, each with its green light on. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="7" fill="#14171a"/>
+  <path fill="#f1f2f3" d="M8 5h11a5 5 0 0 1 0 10H8a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 17h13a5 5 0 0 1 0 10H8a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z"/>
+  <path fill="#14171a" d="M11 9h5v2h-5zM11 21h7v2h-7z"/>
+  <circle cx="19.5" cy="10" r="1.6" fill="#2fa36b"/>
+  <circle cx="21.5" cy="22" r="1.6" fill="#2fa36b"/>
+</svg>
