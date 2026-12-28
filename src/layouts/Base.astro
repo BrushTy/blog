@@ -14,6 +14,7 @@ import BgArt from "../components/BgArt.astro";
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="BrushTy" href="/rss.xml" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <script is:inline>
       // Runs before the page is drawn, so a saved choice never flashes the other colours.
@@ -113,6 +114,12 @@ import BgArt from "../components/BgArt.astro";
       <footer>
         <p class="muted">&copy; {new Date().getFullYear()} Nabil Aiman</p>
         <div class="social">
+          <a href="/rss.xml" aria-label="RSS feed">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+              <path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14" />
+              <circle cx="6" cy="18" r="1.8" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
           <a href="https://www.instagram.com/nabil.aaaiman/" rel="me" aria-label="Nabil Aiman on Instagram">
             <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <rect x="3" y="3" width="18" height="18" rx="5" />
