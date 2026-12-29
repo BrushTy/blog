@@ -1,0 +1,41 @@
+---
+import quotes from "../data/quotes.js";
+import T from "./T.astro";
+// A short line about heartbreak or life above the footer, on every page. The site is static, so
+// the choice happens in the visitor's browser on each page load. It works like a pack of cards:
+// shuffle all the quotes, deal one per load, and shuffle again only when the pack is empty.
+// Without JavaScript the first one stays.
+---
+<aside class="quote">
+  <p class="label"><T en="A quote before you go" n9="Kato-kato sobolum ekau poie" /></p>
+  <blockquote><span class="en">{quotes[0][0]}</span><span class="n9" lang="ms">{quotes[0][1]}</span></blockquote>
+</aside>
+<script is:inline define:vars={{ quotes }}>
+  // Inline, right after the text, so the quote is chosen before the visitor sees it.
+  const total = quotes.length;
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem("quotes")); } catch {}
+  // A pack from before the list changed size, or one we can't read, is thrown away.
+  const usable = saved?.total === total && Array.isArray(saved.pack) && saved.pack.every((i) => quotes[i]);
+  let pack = usable ? saved.pack : [];
+  if (!pack.length) {
+    pack = quotes.map((_, i) => i);
+    for (let i = total - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pack[i], pack[j]] = [pack[j], pack[i]];
+    }
+    // The first of a new pack must not be the last of the old one.
+    if (usable && pack[total - 1] === saved.last) pack.unshift(pack.pop());
+  }
+  const pick = pack.pop();
+  try { localStorage.setItem("quotes", JSON.stringify({ total, pack, last: pick })); } catch {}
+  document.querySelector(".quote blockquote .en").textContent = quotes[pick][0];
+  document.querySelector(".quote blockquote .n9").textContent = quotes[pick][1];
+</script>
+
+<style>
+  .quote { max-width: 34rem; margin: 4rem auto 0; text-align: center; }
+  .quote::before { content: "\201C"; display: block; height: 2.25rem; color: var(--muted); font: 700 4.5rem/1 Georgia, serif; }
+  .label { margin: 0; color: var(--muted); font-size: 0.8em; letter-spacing: 0.08em; text-transform: uppercase; }
+  blockquote { margin: 0.5rem 0 0; font-size: 1.25em; font-style: italic; text-wrap: balance; }
+</style>

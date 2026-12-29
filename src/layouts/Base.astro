@@ -4,6 +4,7 @@ interface Props {
 }
 const { title } = Astro.props;
 import BgArt from "../components/BgArt.astro";
+import Quote from "../components/Quote.astro";
 import T from "../components/T.astro";
 ---
 <!doctype html>
@@ -133,6 +134,7 @@ import T from "../components/T.astro";
         </nav>
       </header>
       <slot />
+      <Quote />
       <footer>
         <p class="muted">&copy; {new Date().getFullYear()} Nabil Aiman</p>
         <div class="social">

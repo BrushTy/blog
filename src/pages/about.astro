@@ -4,24 +4,31 @@ import T from "../components/T.astro";
 ---
 <Base title="About me">
   <article>
-    <h1><T en="About me" n9="Pasal den" /></h1>
-    <p class="en">
-      Hi, I'm Nabil Aiman. Online I also go by BrushTy. I'm learning how servers, Kubernetes and
-      the web work by doing real tasks on a homelab, and this blog is where I write them down.
-    </p>
-    <p class="n9" lang="ms">
-      Hai, den Nabil Aiman. Kek internet oghang konal jugo den sobagai BrushTy. Den tongah bolaja
-      camno server, Kubernetes dongan web ni bojalan, dongan buek kojo botul kek homelab. Blog ni
-      tompek den catat somuo tu.
-    </p>
-    <p class="en">
-      The homelab belongs to my friend Ariff. He gives me tasks, I work out how to do them, and
-      I break a few things on the way.
-    </p>
-    <p class="n9" lang="ms">
-      Homelab tu kawan den punyo, Ariff. Dio bagi tugeh, den fikir camno nak buek, dan ado la
-      bondo yang rosak sikik tongah jalan.
-    </p>
+    <div class="profile">
+      <div class="portrait">
+        <img src="/about/portrait.jpg" width="585" height="800" alt="Nabil Aiman with earphones in, and a cat on the back of the chair" />
+      </div>
+      <div>
+        <h1><T en="About me" n9="Pasal den" /></h1>
+        <p class="en">
+          Hi, I'm Nabil Aiman. Online I also go by BrushTy. I'm learning how servers, Kubernetes and
+          the web work by doing real tasks on a homelab, and this blog is where I write them down.
+        </p>
+        <p class="n9" lang="ms">
+          Hai, den Nabil Aiman. Kek internet oghang konal jugo den sobagai BrushTy. Den tongah bolaja
+          camno server, Kubernetes dongan web ni bojalan, dongan buek kojo botul kek homelab. Blog ni
+          tompek den catat somuo tu.
+        </p>
+        <p class="en">
+          The homelab belongs to my friend Ariff. He gives me tasks, I work out how to do them, and
+          I break a few things on the way.
+        </p>
+        <p class="n9" lang="ms">
+          Homelab tu kawan den punyo, Ariff. Dio bagi tugeh, den fikir camno nak buek, dan ado la
+          bondo yang rosak sikik tongah jalan.
+        </p>
+      </div>
+    </div>
 
     <h2><T en="What I've done so far" n9="Apo yang den dah buek" /></h2>
 
@@ -73,17 +80,38 @@ import T from "../components/T.astro";
       sampai ko sini.
     </p>
 
-    <h3><T en="FPV drones" n9="Drone FPV" /></h3>
+    <h2><T en="Tools I've used" n9="Tool yang den dah guno" /></h2>
     <p class="en">
-      Away from the servers, I'm a beginner at FPV drones. I've set up my radio with the same
-      switch layout for every drone, so the arm switch is always in the same place. This one is my GEPRC Vapor D5.
+      Kubernetes (k3s), ArgoCD, Docker, GitHub Actions, authentik, Cloudflare Tunnel, Proxmox,
+      nginx and Astro.
     </p>
     <p class="n9" lang="ms">
-      Kalau tak mengadap server, den bolaja main drone FPV. Radio den dah sotting dongan susunan suis
-      yang samo untuk somuo drone, jadi suis arm sontiaso kek tompek yang samo. Yang ni GEPRC
-      Vapor D5 den.
+      Kubernetes (k3s), ArgoCD, Docker, GitHub Actions, authentik, Cloudflare Tunnel, Proxmox,
+      nginx dongan Astro.
     </p>
-    <img src="/about/vapor-d5.jpg" width="810" height="608" loading="lazy" alt="A black and orange FPV drone with a DJI Action 4 camera on top, on the roof of a red car" />
+
+    <h2><T en="Away from the servers" n9="Bilo tak mengadap server" /></h2>
+
+    <h3><T en="FPV drones" n9="Drone FPV" /></h3>
+    <div class="hobby">
+      <div>
+        <p class="en">
+          I'm a beginner at FPV drones. The one in the photo is my GEPRC Vapor D5.
+        </p>
+        <p class="n9" lang="ms">
+          Den bolaja main drone FPV. Yang dalam gambar ni GEPRC Vapor D5 den.
+        </p>
+        <p class="en">
+          I've set up my radio with the same switch layout for every drone, so the arm switch is
+          always in the same place.
+        </p>
+        <p class="n9" lang="ms">
+          Radio den dah sotting dongan susunan suis yang samo untuk somuo drone, jadi suis arm
+          sontiaso kek tompek yang samo.
+        </p>
+      </div>
+      <img src="/about/vapor-d5.jpg" width="810" height="608" loading="lazy" alt="A black and orange FPV drone with a DJI Action 4 camera on top, on the roof of a red car" />
+    </div>
     <div class="photos">
       <figure>
         <img src="/about/open-frame.jpg" width="370" height="278" loading="lazy" alt="The drone with its cover off and its electronics lit up" />
@@ -99,19 +127,42 @@ import T from "../components/T.astro";
       </figure>
     </div>
 
-    <h2><T en="Tools I've used" n9="Tool yang den dah guno" /></h2>
-    <p class="en">
-      Kubernetes (k3s), ArgoCD, Docker, GitHub Actions, authentik, Cloudflare Tunnel, Proxmox,
-      nginx and Astro.
-    </p>
-    <p class="n9" lang="ms">
-      Kubernetes (k3s), ArgoCD, Docker, GitHub Actions, authentik, Cloudflare Tunnel, Proxmox,
-      nginx dongan Astro.
-    </p>
+    <h3>Bouldering</h3>
+    <div class="hobby photo-first">
+      <div>
+        <p class="en">
+          I also go bouldering: climbing short walls with no rope, just thick mats below. My highest
+          grade so far is <strong>V4</strong>.
+        </p>
+        <p class="n9" lang="ms">
+          Den suko jugo bouldering: panjat dinding rondah tak pakai tali, ado tilam tobal yo kek
+          bawah. Gred paling tinggi den sotakat ni <strong>V4</strong>.
+        </p>
+        <p class="en">
+          Climbers call each route a problem. You try it, fall, change one thing and try again,
+          which is also how I fix servers.
+        </p>
+        <p class="n9" lang="ms">
+          Oghang climbing panggil sotiap laluan tu "problem". Cubo, jatuh, ubah satu bondo, cubo
+          laie. Samo yo macam den baiki server.
+        </p>
+      </div>
+      <img src="/about/climb-wall.jpg" width="810" height="608" loading="lazy" alt="Nabil and two friends at an indoor bouldering wall, one of them hanging off the holds" />
+    </div>
+    <div class="photos two">
+      <figure>
+        <img src="/about/climb-camp5.jpg" width="1080" height="607" loading="lazy" alt="Nabil and three friends in front of a Camp5 sign, two of them holding climbing shoes" />
+        <figcaption><T en="With friends at Camp5" n9="Dongan kawan-kawan kek Camp5" /></figcaption>
+      </figure>
+      <figure>
+        <img src="/about/climb-crew.jpg" width="1080" height="810" loading="lazy" alt="Nabil and two friends smiling in a selfie at Boulder Story" />
+        <figcaption><T en="Climbing with friends at Boulder Story" n9="Climbing dongan kawan-kawan kek Boulder Story" /></figcaption>
+      </figure>
+    </div>
 
-    <h2><T en="Say hi" n9="Togur-togur lah" /></h2>
+    <h2><T en="Get in touch" n9="Cari den kek sini" /></h2>
     <p class="en">
-      I'm on <a href="https://www.linkedin.com/in/nabilaimanshf/" target="_blank" rel="noopener">LinkedIn</a> and
+      You can find me on <a href="https://www.linkedin.com/in/nabilaimanshf/" target="_blank" rel="noopener">LinkedIn</a> and
       <a href="https://www.instagram.com/nabil.aaaiman/" target="_blank" rel="noopener">Instagram</a>.
     </p>
     <p class="n9" lang="ms">
@@ -128,6 +179,28 @@ import T from "../components/T.astro";
   h3 + p, h3 + p + .n9 { margin-top: 0.25rem; }
   img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 10px; }
   .photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+  /* The photo is as tall as the text beside it, in either language. */
+  .profile { display: grid; grid-template-columns: 14rem 1fr; gap: 2rem; margin-top: 2.5rem; }
+  .profile h1 { margin-top: 0; line-height: 1; }
+  .profile p:nth-last-child(-n + 2) { margin-bottom: 0; }
+  .portrait { position: relative; }
+  .portrait img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 60% 30%; border-radius: 14px; }
+  @media (max-width: 36rem) {
+    .profile { grid-template-columns: 1fr; gap: 1.5rem; }
+    .portrait img { position: static; height: auto; aspect-ratio: 1; object-position: 50% 0; }
+  }
+  .hobby { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; align-items: center; margin-top: 1rem; }
+  .hobby p:first-child { margin-top: 0; }
+  .photo-first { grid-template-columns: 1.2fr 1fr; }
+  .photo-first img { order: -1; }
+  .hobby + .photos { margin-top: 1.25rem; }
+  @media (max-width: 36rem) {
+    .hobby { grid-template-columns: 1fr; gap: 1rem; }
+    .photo-first img { order: 0; }
+    .hobby + .photos { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+    .hobby + .two { grid-template-columns: 1fr 1fr; }
+  }
+  .photos + h3 { margin-top: 2.25rem; }
   figure { margin: 0; }
   figure img { aspect-ratio: 4 / 3; object-fit: cover; }
   figcaption { margin-top: 0.25rem; font-size: 0.85em; color: var(--muted); }
